@@ -121,7 +121,7 @@ def pytest_fixture_setup(fixturedef):
 
         fixturedef.func = wrapper
 
-    elif asyncio.iscoroutinefunction(fixturedef.func):
+    elif inspect.iscoroutinefunction(fixturedef.func):
         func = fixturedef.func
 
         strip_request = False
@@ -235,4 +235,4 @@ def test_client(loop):
 
 # Helper Functions
 def _is_coroutine(obj):
-    return asyncio.iscoroutinefunction(obj) or inspect.isgeneratorfunction(obj)
+    return inspect.iscoroutinefunction(obj) or inspect.isgeneratorfunction(obj)
